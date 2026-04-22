@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP 2 - Todo List : HESTIM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button class="theme-toggle" onclick="toggleDarkMode()">🌓 Mode Sombre</button>
+
+    <div id="authContainer" class="panel">
+        <h2>Inscription / Connexion</h2>
+        <div class="input-group">
+            <input type="text" id="authNom" placeholder="Nom">
+            <input type="email" id="authEmail" placeholder="Adresse Email">
+            <input type="password" id="authPassword" placeholder="Mot de passe">
+            <button class="btn-green" onclick="inscrire()">S'inscrire</button>
+            <button class="btn-blue" onclick="seConnecter()">Se connecter</button>
+        </div>
+        <div id="authMessage" class="message-box hidden"></div>
+    </div>
+
+    <button id="btnDeconnexion" class="btn-logout hidden" onclick="seDeconnecter()">Se déconnecter</button>
+
+    <div id="appContainer" class="hidden" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+        <h1 id="titreUtilisateur">Bonjour</h1>
+
+        <div class="panel">
+            <input type="text" id="inputSearch" class="search-box" placeholder="🔍 Rechercher dans vos tâches..." oninput="displayTasks()">
+        </div>
+
+        <div class="panel flex-row">
+            <input type="text" id="inputTitre" placeholder="Titre de la tâche...">
+            <input type="text" id="inputDesc" placeholder="Description (ex: Urgent)">
+            <button class="btn-green" onclick="gererAjout()">Ajouter</button>
+        </div>
+
+        <div class="panel">
+            <div class="zone-stats">
+                <div class="stat-item"><b id="statTotal">0</b><span>Total</span></div>
+                <div class="stat-item"><b id="statFait" style="color: #27ae60;">0</b><span>Fait</span></div>
+                <div class="stat-item"><b id="statReste" style="color: #e67e22;">0</b><span>Reste</span></div>
+            </div>
+            <div class="zone-historique">
+                Dernier ajout : <b id="histAjout">-</b> | Dernier supprimé : <b id="histSuppr">-</b>
+            </div>
+        </div>
+
+        <div id="listeTaches"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
